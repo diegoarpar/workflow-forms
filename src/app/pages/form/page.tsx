@@ -76,7 +76,7 @@ export default function FormPage() {
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="Ingrese su nombre"
+              placeholder="Ingrese su nombre "
               required
               style={{
                 background: "#060b14",
