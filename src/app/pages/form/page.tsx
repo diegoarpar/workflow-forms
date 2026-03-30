@@ -14,6 +14,9 @@ export default function FormPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [form, setForm] = useState({ name: "", lastName: "", dob: "", workflowId: "171fce08-6426-495c-a8fc-95263c42d625" });
   const [submitted, setSubmitted] = useState(false);
+  const queryString = window.location.search;
+  const urlParams = new URLSearchParams(queryString);
+  const workflowId = urlParams.get("workflowId");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -22,7 +25,7 @@ export default function FormPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     await ProcessInstanceServices.CreateInstance({
-      workflowId: form.workflowId,
+      workflowId: workflowId,
       processInformation: {
         USER_NAME: form.name,
         LAST_NAME: form.lastName,
