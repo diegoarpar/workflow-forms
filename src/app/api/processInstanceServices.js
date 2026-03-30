@@ -35,4 +35,20 @@ async function GetRequestNumber(data) {
   ).then((res) => res.data);
 }
 
-export default { InitProcess, GetHistory, GetDiagram, GetRequestNumber };
+async function CreateInstance(data) {
+  return axios.post(
+    "/api/workflow/process/instance",
+    data,
+    { headers: { "Content-Type": "application/json" } }
+  ).then((res) => res.data);
+}
+
+async function CompleteTask(taskId, data) {
+  return axios.post(
+    `/api/workflow/process/task/complete/${taskId}`,
+    data,
+    { headers: { "Content-Type": "application/json" } }
+  ).then((res) => res.data);
+}
+
+export default { InitProcess, GetHistory, GetDiagram, GetRequestNumber, CreateInstance, CompleteTask };

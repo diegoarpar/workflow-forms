@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import processInstanceServices from "@/app/api/processInstanceServices";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
@@ -10,19 +11,32 @@ import MenuIcon from "@mui/icons-material/MoreVert";
 
 export default function ActivityOne() {
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", lastName: "", dob: "" });
+  const [form, setForm] = useState({ userName: "", yearsOfExperience: "" });
 
+  // Get the query string part of the URL (e.g., "?id=1&name=test")
+  const queryString = window.location.search;
+
+  // Create a URLSearchParams object to easily work with the parameters
+  const urlParams = new URLSearchParams(queryString);
+  var taskId = urlParams.get("taskId");
+  console.log(taskId);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Submitted:", form);
+    await processInstanceServices.CompleteTask(taskId, {
+      workflowName: "onboarding",
+      processInformation: {
+        USER_NAME: form.userName,
+        yearsOfExperience: Number(form.yearsOfExperience),
+      },
+    });
   };
 
   const handleCancel = () => {
-    setForm({ name: "", lastName: "", dob: "" });
+    setForm({ userName: "", yearsOfExperience: "" });
   };
 
   return (
@@ -66,14 +80,14 @@ export default function ActivityOne() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <label style={{ fontSize: 12, fontWeight: 700, color: "#5a6a85", textTransform: "uppercase", letterSpacing: ".06em" }}>
-              Nombre
+              Usuario
             </label>
             <input
               type="text"
-              name="name"
-              value={form.name}
+              name="userName"
+              value={form.userName}
               onChange={handleChange}
-              placeholder="Ingrese su nombre"
+              placeholder="Ingrese su usuario"
               required
               style={{ background: "#060b14", border: "1px solid #1e2d45", borderRadius: 10, padding: "10px 14px", color: "#c8d6e8", fontSize: 14, outline: "none", fontFamily: "inherit" }}
               onFocus={(e) => (e.target.style.borderColor = "#3b82f6")}
@@ -83,32 +97,17 @@ export default function ActivityOne() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <label style={{ fontSize: 12, fontWeight: 700, color: "#5a6a85", textTransform: "uppercase", letterSpacing: ".06em" }}>
-              Apellido
+              Años de Experiencia
             </label>
             <input
-              type="text"
-              name="lastName"
-              value={form.lastName}
+              type="number"
+              name="yearsOfExperience"
+              value={form.yearsOfExperience}
               onChange={handleChange}
-              placeholder="Ingrese su apellido"
+              placeholder="Ingrese sus años de experiencia"
               required
+              min={0}
               style={{ background: "#060b14", border: "1px solid #1e2d45", borderRadius: 10, padding: "10px 14px", color: "#c8d6e8", fontSize: 14, outline: "none", fontFamily: "inherit" }}
-              onFocus={(e) => (e.target.style.borderColor = "#3b82f6")}
-              onBlur={(e) => (e.target.style.borderColor = "#1e2d45")}
-            />
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <label style={{ fontSize: 12, fontWeight: 700, color: "#5a6a85", textTransform: "uppercase", letterSpacing: ".06em" }}>
-              Fecha de Nacimiento
-            </label>
-            <input
-              type="date"
-              name="dob"
-              value={form.dob}
-              onChange={handleChange}
-              required
-              style={{ background: "#060b14", border: "1px solid #1e2d45", borderRadius: 10, padding: "10px 14px", color: "#c8d6e8", fontSize: 14, outline: "none", fontFamily: "inherit", colorScheme: "dark" }}
               onFocus={(e) => (e.target.style.borderColor = "#3b82f6")}
               onBlur={(e) => (e.target.style.borderColor = "#1e2d45")}
             />

@@ -198,19 +198,6 @@ export default function FormPortal() {
       `}</style>
 
       <div>
-        <AppBar position="static" sx={{ bgcolor: "#0a111e", borderBottom: "1px solid #1e2d45", boxShadow: "none" }}>
-          <Toolbar>
-            <IconButton edge="start" color="inherit" sx={{ zIndex: 10 }} onClick={() => setSidebarOpen(true)}>
-              <MenuIcon />
-            </IconButton>
-            <Typography variant="h6" sx={{ flexGrow: 1, fontFamily: "'Sora', sans-serif", fontWeight: 700 }}>
-              Formularios
-            </Typography>
-            <Button color="inherit" variant="outlined" size="small" onClick={() => router.push("/pages/portal")}>
-              Portal
-            </Button>
-          </Toolbar>
-        </AppBar>
 
         {sidebarOpen && <NavMenu sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />}
 
